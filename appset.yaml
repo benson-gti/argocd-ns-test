@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: test-namespace-provisioner
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/benson-gti/argocd-ns-test.git
+        revision: HEAD
+        directories:
+          - path: environment/*
+  template:
+    metadata:
+      name: "ns-{{path.basename}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/benson-gti/argocd-ns-test.git
+        targetRevision: HEAD
+        path: "{{path}}"
+      destination:
+        server: https://default.svc
+        namespace: "{{path.basename}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
