@@ -4,5 +4,5 @@ metadata:
   name: default-quota
 spec:
   hard:
-    limits.cpu: "2"
-    limits.memory: "4Gi"
+    limits.cpu: "1"
+    limits.memory: "2Gi"
