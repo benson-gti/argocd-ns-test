@@ -5,4 +5,4 @@ metadata:
 spec:
   hard:
     limits.cpu: "2"
-    limits.memory: "4Gi"
+    limits.memory: "2Gi"
